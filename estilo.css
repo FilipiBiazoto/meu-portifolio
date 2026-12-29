@@ -97,8 +97,8 @@ h1 span{display:block}
 .linha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:4vw;padding:28px 0;border-top:1px solid #0c1c3a40}
 .linha h3{font-size:24px;line-height:1.2;font-weight:700}
 .linha div p{max-width:40em}.linha div p+p{margin-top:10px}.onde{color:#435373}
-.tec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 4vw;border-top:1px solid #0c1c3a40;padding-top:28px}
-.tec dt{font-size:clamp(32px,3.7vw,56px);font-weight:800;font-stretch:118%;letter-spacing:-.025em;line-height:1.1;margin-bottom:8px}
+.tec>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:4vw;align-items:center;padding:20px 0;border-top:1px solid #0c1c3a40}
+.tec dt{font-size:clamp(32px,3.2vw,46px);font-weight:800;font-stretch:118%;letter-spacing:-.025em;line-height:1.1}
 
 .contato{background:var(--ceu);padding:clamp(72px,10vw,152px) var(--margem) clamp(40px,5vw,72px)}
 .contato h2{max-width:14em}
@@ -118,7 +118,7 @@ h1 span{display:block}
   .balao{gap:6px}.balao b{font-size:15px;padding:22px 6px}
   .editor{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 220px 230px}
   .linha{grid-template-columns:minmax(0,1fr);gap:8px}
-  .tec{grid-template-columns:minmax(0,1fr);gap:26px}
+  .tec>div{grid-template-columns:minmax(0,1fr);gap:4px}
   .redes span{margin-left:0;width:100%}
 }
 @media(max-width:400px){.topo{gap:12px}.topo nav{gap:12px}.topo a{font-size:14px}.corrida>div{padding:16px 6px}}
