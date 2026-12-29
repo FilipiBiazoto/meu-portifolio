@@ -56,9 +56,9 @@ h1 span{display:block}
 .bloco svg text{font:700 22px "Mona Sans",system-ui,sans-serif}
 .agenda{grid-column:span 7;background:#fff}
 .patio{grid-column:span 5;background:var(--asfalto);color:#fff}
-.nav,.leads{grid-column:span 12;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:4vw}
+.nav,.leads,.crm{grid-column:span 12;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:4vw}
 .nav{background:var(--azul);color:#fff}
-.nav>div:first-child,.leads>div{display:flex;flex-direction:column;gap:20px}.nav .ficha,.leads .ficha{margin-top:auto}
+.nav>div:first-child,.leads>div,.crm>div{display:flex;flex-direction:column;gap:20px}.nav .ficha,.leads .ficha,.crm .ficha{margin-top:auto}
 .libras{grid-column:span 5;background:var(--sol)}
 .chat{grid-column:span 7;background:var(--menta)}
 .leads{background:var(--coral);color:#3d0f06}.leads svg{justify-self:center;margin:0}
@@ -90,6 +90,23 @@ h1 span{display:block}
 .balao i:nth-child(2){height:150px}.balao i:nth-child(3){height:100px}
 .balao b{background:#0d5a3a;color:#fff;padding:26px 16px;border-radius:26px 26px 26px 4px;text-align:center;font-size:20px}
 
+/* Sistemas para empresas */
+.empresas{padding-top:0;padding-bottom:clamp(40px,5vw,72px)}.empresas h2{margin-bottom:12px}
+.crm{background:var(--tinta);color:#fff}
+.orca{grid-column:span 6;background:var(--sol)}.esto{grid-column:span 6;background:var(--menta)}
+.orca .botao,.esto .botao{align-self:flex-start}
+.funil{list-style:none;display:flex;flex-direction:column;gap:8px;align-self:center}
+.funil li{padding:16px 20px;font-size:clamp(18px,1.7vw,24px);font-weight:700;color:var(--tinta);background:var(--ceu)}
+.funil li:nth-child(2){width:84%}.funil li:nth-child(3){width:68%}.funil li:nth-child(4){width:52%;background:var(--sol)}
+.papel{background:#fff;padding:24px;max-width:460px;min-height:220px;margin:12px 0}
+.papel p{font-size:22px;font-weight:700;margin:18px 0 14px}.papel i{display:block;height:8px;background:#0c1c3a26;margin-top:12px}.papel i:nth-of-type(2){width:82%}.papel i:nth-of-type(3){width:46%}
+.carimbo{display:inline-block;padding:8px 14px;background:var(--ceu);font-weight:700;transition:background .25s,color .25s}
+.papel[data-f="1"] .carimbo{background:var(--azul);color:#fff}.papel[data-f="2"] .carimbo{background:var(--tinta);color:#fff}.papel[data-f="3"] .carimbo{background:#0b7a4b;color:#fff}
+.estoque{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.estoque div{background:#fff;padding:16px 18px}.estoque dt{font-size:15px}.estoque dd{font-size:clamp(34px,3.6vw,52px);font-weight:800;font-stretch:112%;line-height:1.1}
+.aviso{font-size:20px;font-weight:700}.aviso.baixo{color:#8f1f0c}
+.baixar{margin-bottom:28px}
+
 /* Currículo */
 .faixa{padding:clamp(64px,8vw,120px) var(--margem)}
 .faixa h2:not(:first-child){margin-top:clamp(64px,7vw,104px)}
@@ -114,7 +131,7 @@ h1 span{display:block}
   .conversa{flex-direction:column;align-items:flex-start}.falas{min-height:150px}
   .etapas{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
   .mosaico>.bloco{grid-column:1/-1}
-  .nav,.leads{grid-template-columns:minmax(0,1fr);gap:32px}
+  .nav,.leads,.crm{grid-template-columns:minmax(0,1fr);gap:32px}
   .balao{gap:6px}.balao b{font-size:15px;padding:22px 6px}
   .editor{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 220px 230px}
   .linha{grid-template-columns:minmax(0,1fr);gap:8px}

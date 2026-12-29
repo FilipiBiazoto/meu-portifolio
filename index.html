@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="preload" href="assets/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=6">
 </head>
 <body>
 <a class="pular" href="#projetos">Pular para os projetos</a>
@@ -33,7 +33,7 @@
     <img src="assets/filipi.webp" width="594" height="594" alt="Retrato de Filipi Biazoto">
     <div class="apresenta">
       <p class="grande">Desenvolvedor full stack e engenheiro de computação. Crio sistemas web, chatbots com inteligência artificial e dispositivos que funcionam fora da tela.</p>
-      <p class="acoes"><a class="botao" href="#projetos">Ver projetos</a><a class="botao claro" href="#contato">Falar comigo</a></p>
+      <p class="acoes"><a class="botao" href="#projetos">Ver projetos</a><a class="botao claro" href="#contato">Falar comigo</a><a class="botao claro" href="assets/curriculo-filipi-biazoto.pdf" download>Baixar currículo</a></p>
     </div>
   </section>
 
@@ -164,12 +164,53 @@
     </dl>
   </section>
 
+  <section class="faixa empresas" aria-labelledby="t-empresas">
+    <h2 id="t-empresas">Sistemas que criei para empresas</h2>
+    <p class="grande">Três problemas reais do dia a dia e o que construí para cada um.</p>
+  </section>
+  <div class="mosaico">
+    <section class="bloco crm" aria-labelledby="t-crm">
+      <div>
+        <h2 id="t-crm">Do primeiro contato à matrícula</h2>
+        <p>Sistema de gestão de leads que funciona como um CRM. A equipe de marketing acompanha cada interessado nas campanhas de vestibular e matrículas.</p>
+        <p class="ficha">Fundação Pinhalense de Ensino, UniPinhal</p>
+      </div>
+      <ol class="funil" aria-label="Etapas ilustrativas do acompanhamento"><li>Interessado</li><li>Em contato</li><li>Inscrito</li><li>Matriculado</li></ol>
+    </section>
+
+    <section class="bloco orca" aria-labelledby="t-orca">
+      <h2 id="t-orca">O orçamento sai do celular e vira serviço</h2>
+      <p>Programa integrado a um aplicativo Android para criar orçamentos, organizar os serviços ativos e arquivar os concluídos. O recibo sai do mesmo lugar.</p>
+      <div class="papel" id="papel">
+        <div class="carimbo" id="fase" aria-live="polite">Orçamento</div>
+        <p>Instalação elétrica</p><i></i><i></i><i></i>
+      </div>
+      <button class="botao" id="avancar" type="button">Aprovar orçamento</button>
+      <p class="ficha">Biazoto Instalações Elétricas</p>
+    </section>
+
+    <section class="bloco esto" aria-labelledby="t-esto">
+      <h2 id="t-esto">O estoque avisa antes de acabar</h2>
+      <p>Mostra o que está em casa, o que está no Full do Mercado Livre, o que falta embalar e o que voltou. Também indica o que comprar.</p>
+      <dl class="estoque">
+        <div><dt>Em casa</dt><dd id="casa">5</dd></div>
+        <div><dt>No Full</dt><dd>12</dd></div>
+        <div><dt>Para embalar</dt><dd id="embalar">0</dd></div>
+        <div><dt>Devoluções</dt><dd>1</dd></div>
+      </dl>
+      <p class="aviso" id="aviso" aria-live="polite">Estoque em dia</p>
+      <button class="botao" id="vender" type="button">Simular uma venda</button>
+      <p class="ficha">Loja de vendas no Mercado Livre. Números de exemplo.</p>
+    </section>
+  </div>
+
   <section class="contato" id="contato">
     <h2>Vamos conversar sobre o seu projeto</h2>
     <a class="email" href="mailto:filipibiazoto@hotmail.com">filipibiazoto@hotmail.com</a>
+    <p class="baixar"><a class="botao" href="assets/curriculo-filipi-biazoto.pdf" download>Baixar currículo (PDF)</a></p>
     <p class="redes"><a href="tel:+5519992276423">(19) 99227-6423</a><a href="https://www.linkedin.com/in/filipi-biazoto">LinkedIn</a><a href="https://github.com/FilipiBiazoto">GitHub</a><span>Espírito Santo do Pinhal, SP</span></p>
   </section>
 </main>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

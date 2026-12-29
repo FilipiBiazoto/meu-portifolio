@@ -84,6 +84,24 @@ const grade = (x, n, lado, cor) => {
 $('rede').innerHTML = grade(0, 14, 196, '#3a2a00') + grade(222, 7, 112, '#3a2a00') + grade(358, 4, 60, '#3a2a00')
   + '<text x="482" y="146" text-anchor="middle" fill="#3a2a00" style="font-size:88px;font-weight:850">A</text>';
 
+/* Orçamento: cada toque leva o documento à próxima fase */
+const fases = [['Orçamento', 'Aprovar orçamento'], ['Serviço ativo', 'Concluir serviço'], ['Arquivado', 'Gerar recibo'], ['Recibo gerado', 'Começar outro']];
+let fase = 0;
+$('avancar').addEventListener('click', e => {
+  fase = (fase + 1) % fases.length;
+  $('papel').dataset.f = fase; $('fase').textContent = fases[fase][0]; e.currentTarget.textContent = fases[fase][1];
+});
+
+/* Estoque: a venda sai de casa, vai para embalar e o aviso aparece quando resta pouco */
+let casa = 5, embalar = 0;
+$('vender').addEventListener('click', e => {
+  if (casa === 0) { casa = 5; embalar = 0; } else { casa--; embalar++; }
+  $('casa').textContent = casa; $('embalar').textContent = embalar;
+  $('aviso').textContent = casa === 0 ? 'Acabou em casa: hora de comprar' : casa <= 2 ? 'Está acabando: incluir na lista de compras' : 'Estoque em dia';
+  $('aviso').classList.toggle('baixo', casa <= 2);
+  e.currentTarget.textContent = casa === 0 ? 'Repor estoque' : 'Simular uma venda';
+});
+
 /* Movimento ligado à rolagem. Cada item tem um progresso de 0 (entrando na tela) a 1 (no lugar). */
 if (!calmo) {
   const topoDe = el => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
@@ -99,8 +117,9 @@ if (!calmo) {
   junta('.voz-texto>p,.conversa,.voz>.ficha', sobe(50));
   junta('.etapas li', sobe(60), .3, .07);
   junta('.bloco h2,.faixa h2,.contato h2', sobe(70));
-  junta('.bloco p,.agenda .botao,.redes', sobe(40));
-  junta('.corrida,.vagas,.editor', sobe(90), .45);
+  junta('.bloco p:not(.papel p),.agenda .botao,.orca .botao,.esto .botao,.empresas .grande,.baixar,.redes', sobe(40));
+  junta('.corrida,.vagas,.editor,.papel,.estoque', sobe(90), .45);
+  junta('.funil li', (el, p) => { el.style.transform = p === 1 ? '' : `translate3d(${(1 - p) * -60}px,0,0)`; el.style.opacity = p === 1 ? '' : p; }, .35, .06);
   junta('.balao>*', sobe(110), .3, .06);
   junta('.linha,.tec>div', sobe(50));
   junta('.leads circle:first-of-type,.leads text:not(:last-of-type)', lado(-110), .9);
