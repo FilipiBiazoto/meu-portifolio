@@ -83,4 +83,62 @@ const grade = (x, n, lado, cor) => {
 };
 $('rede').innerHTML = grade(0, 14, 196, '#3a2a00') + grade(222, 7, 112, '#3a2a00') + grade(358, 4, 60, '#3a2a00')
   + '<text x="482" y="146" text-anchor="middle" fill="#3a2a00" style="font-size:88px;font-weight:850">A</text>';
+
+/* Movimento ligado à rolagem. Cada item tem um progresso de 0 (entrando na tela) a 1 (no lugar). */
+if (!calmo) {
+  const topoDe = el => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
+  const suave = p => 1 - (1 - p) ** 3;
+  const itens = [];
+  // ref: elemento que define a posição; trecho: quanto da altura da tela a animação ocupa
+  const junta = (sel, faz, trecho = .38, passo = 0) => document.querySelectorAll(sel).forEach((el, i) =>
+    itens.push({ el, ref: el.closest('svg')?.parentElement ?? el, faz, trecho, atraso: passo * i, antes: -1 }));
+  const sobe = dist => (el, p) => { el.style.transform = p === 1 ? '' : `translate3d(0,${(1 - p) * dist}px,0)`; el.style.opacity = p === 1 ? '' : Math.min(1, p * 1.4); };
+  const lado = dist => (el, p) => { el.style.transform = p === 1 ? '' : `translate3d(${(1 - p) * dist}px,0,0)`; };
+
+  junta('.voz h2', (el, p) => { el.style.transformOrigin = '0 100%'; el.style.transform = p === 1 ? '' : `scale(${.55 + .45 * p})`; }, .6);
+  junta('.voz-texto>p,.conversa,.voz>.ficha', sobe(50));
+  junta('.etapas li', sobe(60), .3, .07);
+  junta('.bloco h2,.faixa h2,.contato h2', sobe(70));
+  junta('.bloco p,.agenda .botao,.redes', sobe(40));
+  junta('.corrida,.vagas,.editor', sobe(90), .45);
+  junta('.balao>*', sobe(110), .3, .06);
+  junta('.linha,.tec>div', sobe(50));
+  junta('.leads circle:first-of-type,.leads text:not(:last-of-type)', lado(-110), .9);
+  junta('.leads circle:not(:first-of-type),.leads text:last-of-type', lado(70), .9);
+  junta('#rede>*', (el, p) => { el.style.opacity = p === 1 ? '' : p * (el.getAttribute('opacity') ?? 1); }, .35, .0016);
+  junta('.email', (el, p) => { el.style.fontStretch = p === 1 ? '' : (75 + 43 * p).toFixed(1) + '%'; }, .55);
+
+  const nomes = document.querySelectorAll('h1 span'), foto = document.querySelector('.abertura img'), abertura = document.querySelector('.abertura');
+  let alto = 0, fim = 0, altura = 0, atual = scrollY, rodando = false;
+  const mede = () => {
+    alto = innerHeight; fim = document.documentElement.scrollHeight - alto; altura = abertura.offsetHeight;
+    itens.forEach(i => { i.y = topoDe(i.ref); i.antes = -1; });
+    acorda();
+  };
+  const pinta = vel => {
+    const h = Math.min(1, Math.max(0, atual / altura));
+    nomes[0].style.transform = h ? `translate3d(${h * 16}vw,0,0)` : '';
+    nomes[1].style.transform = h ? `translate3d(${h * -5}vw,0,0)` : '';
+    foto.style.transform = h ? `translate3d(0,${h * 14}%,0)` : '';
+    for (const i of itens) {
+      const ini = Math.min(i.y - alto, fim - alto * i.trecho) + i.atraso * alto;
+      const cru = (atual - ini) / (alto * i.trecho);
+      const p = atual >= fim - 2 || cru >= 1 ? 1 : cru <= 0 ? 0 : suave(cru);
+      if (p !== i.antes) { i.antes = p; i.faz(i.el, p); }
+    }
+    if (!$('simular').disabled) desenha(.45 + Math.min(.55, Math.abs(vel) / 60), 1 + atual * .0022);
+  };
+  const quadro = () => {
+    const falta = scrollY - atual;
+    atual = Math.abs(falta) < .5 ? scrollY : atual + falta * .16;
+    pinta(falta);
+    if (atual !== scrollY) requestAnimationFrame(quadro); else rodando = false;
+  };
+  function acorda() { if (!rodando) { rodando = true; requestAnimationFrame(quadro); } }
+  addEventListener('scroll', acorda, { passive: true });
+  const obs = new ResizeObserver(mede); obs.observe(document.body);
+  addEventListener('resize', mede);
+  document.fonts?.ready.then(mede);
+  mede();
+}
 }
